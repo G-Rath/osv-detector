@@ -12,8 +12,12 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
+	"sync/atomic"
+
+	"golang.org/x/sync/errgroup"
 )
 
 type ZipDB struct {
@@ -137,14 +141,14 @@ func mightAffectPackages(v OSV, names []string) bool {
 	return false
 }
 
-// Loads the given zip file into the database as an OSV.
+// Loads the given zip file as an OSV, returning nil if it could not be loaded.
 // It is assumed that the file is JSON and in the working directory of the db
-func (db *ZipDB) loadZipFile(zipFile *zip.File, pkgNames []string) {
+func (db *ZipDB) loadZipFile(zipFile *zip.File) *OSV {
 	file, err := zipFile.Open()
 	if err != nil {
 		_, _ = fmt.Fprintf(os.Stderr, "Could not read %s: %v\n", zipFile.Name, err)
 
-		return
+		return nil
 	}
 	defer file.Close()
 
@@ -152,7 +156,7 @@ func (db *ZipDB) loadZipFile(zipFile *zip.File, pkgNames []string) {
 	if err != nil {
 		_, _ = fmt.Fprintf(os.Stderr, "Could not read %s: %v\n", zipFile.Name, err)
 
-		return
+		return nil
 	}
 
 	var osv OSV
@@ -160,10 +164,10 @@ func (db *ZipDB) loadZipFile(zipFile *zip.File, pkgNames []string) {
 	if err := json.Unmarshal(content, &osv); err != nil {
 		_, _ = fmt.Fprintf(os.Stderr, "%s is not a valid JSON file: %v\n", zipFile.Name, err)
 
-		return
+		return nil
 	}
 
-	db.addVulnerability(osv, pkgNames)
+	return &osv
 }
 
 // load fetches a zip archive of the OSV database and loads known vulnerabilities
@@ -186,8 +190,14 @@ func (db *ZipDB) load(pkgNames []string) error {
 		return fmt.Errorf("could not read OSV database archive: %w", err)
 	}
 
-	// Read all the files from the zip archive
-	for _, zipFile := range zipReader.File {
+	results := make([]*OSV, len(zipReader.File))
+
+	var skipped atomic.Int64
+	var g errgroup.Group
+	g.SetLimit(runtime.GOMAXPROCS(0))
+
+	// Read all the files from the zip archive in parallel
+	for i, zipFile := range zipReader.File {
 		if !strings.HasPrefix(zipFile.Name, db.WorkingDirectory) {
 			continue
 		}
@@ -196,8 +206,35 @@ func (db *ZipDB) load(pkgNames []string) error {
 			continue
 		}
 
-		db.loadZipFile(zipFile, pkgNames)
+		g.Go(func() error {
+			osv := db.loadZipFile(zipFile)
+
+			// drop irrelevant advisories right away, rather than holding every
+			// advisory in memory until the whole archive has been read
+			if osv != nil && len(pkgNames) != 0 && !mightAffectPackages(*osv, pkgNames) {
+				skipped.Add(1)
+
+				return nil
+			}
+
+			results[i] = osv
+
+			return nil
+		})
 	}
+
+	_ = g.Wait()
+
+	// add in archive order, as that determines which advisory is reported
+	// when there are multiple that are aliases of each other
+	for _, osv := range results {
+		if osv != nil {
+			db.addVulnerability(*osv, pkgNames)
+		}
+	}
+
+	// the count includes advisories that don't affect any of the packages
+	db.VulnerabilitiesCount += int(skipped.Load())
 
 	return nil
 }
