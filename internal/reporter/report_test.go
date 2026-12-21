@@ -259,15 +259,13 @@ func TestReport_String_OneVulnerability(t *testing.T) {
 	}, "\n")
 
 	r := reporter.Report{
-		Lockfile: lockfile.Lockfile{FilePath: "/path/to/my/lock"},
+		FilePath: "/path/to/my/lock",
 		Packages: []reporter.PackageDetailsWithVulnerabilities{
 			{
-				PackageDetails: internal.PackageDetails{
-					Name:      "my-package",
-					Version:   "1.2.3",
-					Ecosystem: lockfile.BundlerEcosystem,
-					CompareAs: lockfile.BundlerEcosystem,
-				},
+				Name:      "my-package",
+				Version:   "1.2.3",
+				Ecosystem: lockfile.BundlerEcosystem,
+				CompareAs: lockfile.BundlerEcosystem,
 				Vulnerabilities: []database.OSV{
 					{
 						ID:      "GHSA-1",
@@ -297,15 +295,13 @@ func TestReport_String_MultipleVulnerabilities(t *testing.T) {
 	}, "\n")
 
 	r := reporter.Report{
-		Lockfile: lockfile.Lockfile{FilePath: "/path/to/my/lock"},
+		FilePath: "/path/to/my/lock",
 		Packages: []reporter.PackageDetailsWithVulnerabilities{
 			{
-				PackageDetails: internal.PackageDetails{
-					Name:      "my-package",
-					Version:   "1.2.3",
-					Ecosystem: lockfile.BundlerEcosystem,
-					CompareAs: lockfile.BundlerEcosystem,
-				},
+				Name:      "my-package",
+				Version:   "1.2.3",
+				Ecosystem: lockfile.BundlerEcosystem,
+				CompareAs: lockfile.BundlerEcosystem,
 				Vulnerabilities: []database.OSV{
 					{
 						ID:      "GHSA-1",
@@ -314,21 +310,17 @@ func TestReport_String_MultipleVulnerabilities(t *testing.T) {
 				},
 			},
 			{
-				PackageDetails: internal.PackageDetails{
-					Name:      "middle-package",
-					Version:   "1.2.0",
-					Ecosystem: lockfile.BundlerEcosystem,
-					CompareAs: lockfile.BundlerEcosystem,
-				},
+				Name:            "middle-package",
+				Version:         "1.2.0",
+				Ecosystem:       lockfile.BundlerEcosystem,
+				CompareAs:       lockfile.BundlerEcosystem,
 				Vulnerabilities: []database.OSV{},
 			},
 			{
-				PackageDetails: internal.PackageDetails{
-					Name:      "their-package",
-					Version:   "4.5.6",
-					Ecosystem: lockfile.BundlerEcosystem,
-					CompareAs: lockfile.BundlerEcosystem,
-				},
+				Name:      "their-package",
+				Version:   "4.5.6",
+				Ecosystem: lockfile.BundlerEcosystem,
+				CompareAs: lockfile.BundlerEcosystem,
 				Vulnerabilities: []database.OSV{
 					{
 						ID:      "GHSA-2",
@@ -350,15 +342,13 @@ func TestReport_String_AllIgnoredVulnerabilities(t *testing.T) {
 	msg := "no new vulnerabilities found (2 were ignored)"
 
 	r := reporter.Report{
-		Lockfile: lockfile.Lockfile{FilePath: "/path/to/my/lock"},
+		FilePath: "/path/to/my/lock",
 		Packages: []reporter.PackageDetailsWithVulnerabilities{
 			{
-				PackageDetails: internal.PackageDetails{
-					Name:      "my-package",
-					Version:   "1.2.3",
-					Ecosystem: lockfile.BundlerEcosystem,
-					CompareAs: lockfile.BundlerEcosystem,
-				},
+				Name:      "my-package",
+				Version:   "1.2.3",
+				Ecosystem: lockfile.BundlerEcosystem,
+				CompareAs: lockfile.BundlerEcosystem,
 				Ignored: []database.OSV{
 					{
 						ID:      "GHSA-1",
@@ -367,12 +357,10 @@ func TestReport_String_AllIgnoredVulnerabilities(t *testing.T) {
 				},
 			},
 			{
-				PackageDetails: internal.PackageDetails{
-					Name:      "their-package",
-					Version:   "4.5.6",
-					Ecosystem: lockfile.BundlerEcosystem,
-					CompareAs: lockfile.BundlerEcosystem,
-				},
+				Name:      "their-package",
+				Version:   "4.5.6",
+				Ecosystem: lockfile.BundlerEcosystem,
+				CompareAs: lockfile.BundlerEcosystem,
 				Ignored: []database.OSV{
 					{
 						ID:      "GHSA-2",
@@ -400,15 +388,13 @@ func TestReport_String_SomeIgnoredVulnerability(t *testing.T) {
 	}, "\n")
 
 	r := reporter.Report{
-		Lockfile: lockfile.Lockfile{FilePath: "/path/to/my/lock"},
+		FilePath: "/path/to/my/lock",
 		Packages: []reporter.PackageDetailsWithVulnerabilities{
 			{
-				PackageDetails: internal.PackageDetails{
-					Name:      "my-package",
-					Version:   "1.2.3",
-					Ecosystem: lockfile.BundlerEcosystem,
-					CompareAs: lockfile.BundlerEcosystem,
-				},
+				Name:      "my-package",
+				Version:   "1.2.3",
+				Ecosystem: lockfile.BundlerEcosystem,
+				CompareAs: lockfile.BundlerEcosystem,
 				Vulnerabilities: []database.OSV{
 					{
 						ID:      "GHSA-1",
@@ -417,12 +403,10 @@ func TestReport_String_SomeIgnoredVulnerability(t *testing.T) {
 				},
 			},
 			{
-				PackageDetails: internal.PackageDetails{
-					Name:      "their-package",
-					Version:   "4.5.6",
-					Ecosystem: lockfile.BundlerEcosystem,
-					CompareAs: lockfile.BundlerEcosystem,
-				},
+				Name:      "their-package",
+				Version:   "4.5.6",
+				Ecosystem: lockfile.BundlerEcosystem,
+				CompareAs: lockfile.BundlerEcosystem,
 				Ignored: []database.OSV{
 					{
 						ID:      "GHSA-2",
