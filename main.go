@@ -236,7 +236,7 @@ const parseAsCsvRow = "csv-row"
 
 func findLockfiles(r *reporter.Reporter, pathToLockOrDirectory string, parseAs string) ([]string, bool) {
 	lockfiles := make([]string, 0, 1)
-	file, err := os.Open(pathToLockOrDirectory)
+	file, err := os.Open(pathToLockOrDirectory) //nolint:gosec
 
 	if err == nil {
 		info, err := file.Stat()
@@ -748,7 +748,7 @@ func writeUpdatedConfigs(r *reporter.Reporter, vulnsPerConfig map[string]map[str
 	lines := make([]string, 0, len(vulnsPerConfig))
 
 	for configPath, vulns := range vulnsPerConfig {
-		var ignores []string
+		ignores := make([]string, 0, len(vulns))
 
 		for id := range vulns {
 			ignores = append(ignores, id)

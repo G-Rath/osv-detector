@@ -5,6 +5,7 @@ linters:
   disable:
     - cyclop          #
     - exhaustruct     # overkill
+    - exhaustruct_v5  # overkill
     - forcetypeassert # too hard
     - funcorder       #
     - funlen          #
@@ -12,6 +13,7 @@ linters:
     - gocyclo         #
     - godot           # comments are fine without full stops
     - godox           # to-do comments are fine
+    - gomodguard      # deprecated
     - ireturn         # disagree with, sort of
     - lll             #
     - maintidx        #

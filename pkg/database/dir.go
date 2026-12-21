@@ -62,7 +62,7 @@ func (db *DirDB) load(pkgNames []string) error {
 			return nil
 		}
 
-		content, err := os.ReadFile(path)
+		content, err := os.ReadFile(path) //nolint:gosec
 		if err != nil {
 			errored = true
 			_, _ = fmt.Fprintf(os.Stderr, "\n%v", err)
