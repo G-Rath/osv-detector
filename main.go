@@ -748,7 +748,7 @@ func writeUpdatedConfigs(r *reporter.Reporter, vulnsPerConfig map[string]map[str
 	lines := make([]string, 0, len(vulnsPerConfig))
 
 	for configPath, vulns := range vulnsPerConfig {
-		var ignores []string
+		ignores := make([]string, 0, len(vulns))
 
 		for id := range vulns {
 			ignores = append(ignores, id)
