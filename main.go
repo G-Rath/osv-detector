@@ -236,7 +236,7 @@ const parseAsCsvRow = "csv-row"
 
 func findLockfiles(r *reporter.Reporter, pathToLockOrDirectory string, parseAs string) ([]string, bool) {
 	lockfiles := make([]string, 0, 1)
-	file, err := os.Open(pathToLockOrDirectory)
+	file, err := os.Open(pathToLockOrDirectory) //nolint:gosec
 
 	if err == nil {
 		info, err := file.Stat()
