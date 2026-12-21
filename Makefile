@@ -13,10 +13,10 @@ build-snapshot:
 	goreleaser build --single-target --snapshot --rm-dist -o osv-detector
 
 test:
-	go test ./...
+	go test -parallel 4 ./...
 
 test-with-coverage:
-	go test ./... -cover
+	go test -parallel 4 ./... -cover
 
 lint:	lint-with-golangci-lint lint-with-go-fmt
 
