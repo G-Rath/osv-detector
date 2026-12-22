@@ -229,7 +229,8 @@ func (db *ZipDB) load(pkgNames []string) error {
 	// when there are multiple that are aliases of each other
 	for _, osv := range results {
 		if osv != nil {
-			db.addVulnerability(*osv, pkgNames)
+			// the workers have already filtered by package, so there's no need to do it again
+			db.addVulnerability(*osv, nil)
 		}
 	}
 
