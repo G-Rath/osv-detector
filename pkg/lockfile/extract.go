@@ -26,11 +26,8 @@ func extract(localPath string, extractor filesystem.Extractor, ecosystem Ecosyst
 
 	invs, err := extractWithExtractor(context.Background(), localPath, info, extractor)
 
-	if err != nil {
-		return nil, err
-	}
-
-	return invToPackageDetails(invs, ecosystem), nil
+	// extractors can return valid packages alongside an error
+	return invToPackageDetails(invs, ecosystem), err
 }
 
 func extractWithExtractor(ctx context.Context, localPath string, info fs.FileInfo, ext filesystem.Extractor) ([]*extractor.Package, error) {
@@ -55,7 +52,7 @@ func extractWithExtractor(ctx context.Context, localPath string, info fs.FileInf
 
 	invs, err := ext.Extract(ctx, si)
 	if err != nil {
-		return nil, fmt.Errorf("could not parse %s: %w", localPath, err)
+		err = fmt.Errorf("could not parse %s: %w", localPath, err)
 	}
 
 	for i := range invs.Packages {
@@ -73,7 +70,7 @@ func extractWithExtractor(ctx context.Context, localPath string, info fs.FileInf
 		return inventorySort(a, b) == 0
 	})
 
-	return invsCompact, nil
+	return invsCompact, err
 }
 
 func createScanInput(reader io.Reader, path string, root string, fileInfo fs.FileInfo) (*filesystem.ScanInput, error) {

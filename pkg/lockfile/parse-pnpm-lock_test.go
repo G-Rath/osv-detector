@@ -625,7 +625,56 @@ func TestParsePnpmLock_InvalidPackagePath(t *testing.T) {
 	packages, err := lockfile.ParsePnpmLock("testdata/pnpm/invalid-package-path.yaml")
 
 	expectErrContaining(t, err, "invalid dependency path")
-	expectPackages(t, packages, []lockfile.PackageDetails{})
+	expectPackages(t, packages, []lockfile.PackageDetails{
+		{
+			Name:      "@babel/helper-string-parser",
+			Version:   "7.19.4",
+			Ecosystem: lockfile.PnpmEcosystem,
+			CompareAs: lockfile.PnpmEcosystem,
+		},
+		{
+			Name:      "@babel/helper-validator-identifier",
+			Version:   "7.19.1",
+			Ecosystem: lockfile.PnpmEcosystem,
+			CompareAs: lockfile.PnpmEcosystem,
+		},
+		{
+			Name:      "@babel/parser",
+			Version:   "7.20.7",
+			Ecosystem: lockfile.PnpmEcosystem,
+			CompareAs: lockfile.PnpmEcosystem,
+		},
+		{
+			Name:      "@types/jsdom",
+			Version:   "20.0.1",
+			Ecosystem: lockfile.PnpmEcosystem,
+			CompareAs: lockfile.PnpmEcosystem,
+		},
+		{
+			Name:      "stream",
+			Version:   "0.0.2",
+			Ecosystem: lockfile.PnpmEcosystem,
+			CompareAs: lockfile.PnpmEcosystem,
+		},
+		{
+			Name:      "typescript",
+			Version:   "4.7.4",
+			Ecosystem: lockfile.PnpmEcosystem,
+			CompareAs: lockfile.PnpmEcosystem,
+		},
+		{
+			Name:      "pinia",
+			Version:   "2.0.28",
+			Ecosystem: lockfile.PnpmEcosystem,
+			CompareAs: lockfile.PnpmEcosystem,
+		},
+		{
+			Name:      "http-proxy-agent",
+			Version:   "5.0.0",
+			Ecosystem: lockfile.PnpmEcosystem,
+			CompareAs: lockfile.PnpmEcosystem,
+		},
+	})
 }
 
 func TestParsePnpmLock_Files(t *testing.T) {

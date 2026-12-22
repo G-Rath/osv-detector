@@ -86,13 +86,12 @@ func TestParseBunLock_OnePackageBadTuple(t *testing.T) {
 	expectErrContaining(t, err, "could not extract 'wrappy-bad1'")
 	expectErrContaining(t, err, "could not extract 'wrappy-bad2'")
 	expectPackages(t, packages, []lockfile.PackageDetails{
-		// todo: look into restoring this (its because extractWithExtractor returns just the err)
-		// {
-		// 	Name:      "wrappy",
-		// 	Version:   "1.0.2",
-		// 	Ecosystem: lockfile.BunEcosystem,
-		// 	CompareAs: lockfile.BunEcosystem,
-		// },
+		{
+			Name:      "wrappy",
+			Version:   "1.0.2",
+			Ecosystem: lockfile.BunEcosystem,
+			CompareAs: lockfile.BunEcosystem,
+		},
 	})
 }
 
