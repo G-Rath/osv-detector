@@ -498,6 +498,10 @@ func TestOSV_IsAffected_AffectsWithEcosystem_MultipleAffected(t *testing.T) {
 		database.Affected{
 			Package: database.Package{Ecosystem: lockfile.NpmEcosystem, Name: "my-package"},
 			Ranges: []database.AffectsRange{
+				{Type: database.TypeGit, Events: []database.RangeEvent{
+					{Introduced: "abc"},
+					{Fixed: "xyz"},
+				}},
 				buildEcosystemAffectsRange(
 					database.RangeEvent{Introduced: "2.1.0"},
 					database.RangeEvent{Fixed: "3.2.0"},
@@ -511,6 +515,10 @@ func TestOSV_IsAffected_AffectsWithEcosystem_MultipleAffected(t *testing.T) {
 					database.RangeEvent{Introduced: "3.3.0"},
 					database.RangeEvent{LastAffected: "3.5.0"},
 				),
+				{Type: database.TypeGit, Events: []database.RangeEvent{
+					{Introduced: "abc"},
+					{Fixed: "xyz"},
+				}},
 			},
 		},
 	)
@@ -907,6 +915,10 @@ func TestOSV_IsAffected_AffectsWithSemver_MultipleAffected(t *testing.T) {
 					database.RangeEvent{Introduced: "0"},
 					database.RangeEvent{Fixed: "1"},
 				),
+				{Type: database.TypeGit, Events: []database.RangeEvent{
+					{Introduced: "abc"},
+					{Fixed: "xyz"},
+				}},
 			},
 		},
 		database.Affected{
@@ -921,6 +933,10 @@ func TestOSV_IsAffected_AffectsWithSemver_MultipleAffected(t *testing.T) {
 		database.Affected{
 			Package: database.Package{Ecosystem: lockfile.NpmEcosystem, Name: "my-package"},
 			Ranges: []database.AffectsRange{
+				{Type: database.TypeGit, Events: []database.RangeEvent{
+					{Introduced: "abc"},
+					{Fixed: "xyz"},
+				}},
 				buildSemverAffectsRange(
 					database.RangeEvent{Introduced: "3.3.0"},
 					database.RangeEvent{LastAffected: "3.5.0"},
