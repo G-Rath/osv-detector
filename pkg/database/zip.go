@@ -17,6 +17,7 @@ import (
 	"strings"
 	"sync/atomic"
 
+	"github.com/tidwall/gjson"
 	"golang.org/x/sync/errgroup"
 )
 
@@ -141,9 +142,26 @@ func mightAffectPackages(v OSV, names []string) bool {
 	return false
 }
 
+// mightAffectPackagesBytes does the same check as mightAffectPackages, but without
+// having to parse the whole advisory, since most will not affect any of the packages
+func mightAffectPackagesBytes(content []byte, names []string) bool {
+	for _, pkg := range gjson.GetBytes(content, "affected.#.package").Array() {
+		p := Package{
+			Name:      pkg.Get("name").String(),
+			Ecosystem: Ecosystem(pkg.Get("ecosystem").String()),
+		}
+
+		if slices.Contains(names, p.NormalizedName()) {
+			return true
+		}
+	}
+
+	return false
+}
+
 // Loads the given zip file as an OSV, returning nil if it could not be loaded.
 // It is assumed that the file is JSON and in the working directory of the db
-func (db *ZipDB) loadZipFile(zipFile *zip.File) *OSV {
+func (db *ZipDB) loadZipFile(zipFile *zip.File, pkgNames []string, skipped *atomic.Int64) *OSV {
 	file, err := zipFile.Open()
 	if err != nil {
 		_, _ = fmt.Fprintf(os.Stderr, "Could not read %s: %v\n", zipFile.Name, err)
@@ -155,6 +173,12 @@ func (db *ZipDB) loadZipFile(zipFile *zip.File) *OSV {
 	content, err := io.ReadAll(file)
 	if err != nil {
 		_, _ = fmt.Fprintf(os.Stderr, "Could not read %s: %v\n", zipFile.Name, err)
+
+		return nil
+	}
+
+	if len(pkgNames) != 0 && !mightAffectPackagesBytes(content, pkgNames) {
+		skipped.Add(1)
 
 		return nil
 	}
@@ -207,17 +231,7 @@ func (db *ZipDB) load(pkgNames []string) error {
 		}
 
 		g.Go(func() error {
-			osv := db.loadZipFile(zipFile)
-
-			// drop irrelevant advisories right away, rather than holding every
-			// advisory in memory until the whole archive has been read
-			if osv != nil && len(pkgNames) != 0 && !mightAffectPackages(*osv, pkgNames) {
-				skipped.Add(1)
-
-				return nil
-			}
-
-			results[i] = osv
+			results[i] = db.loadZipFile(zipFile, pkgNames, &skipped)
 
 			return nil
 		})
