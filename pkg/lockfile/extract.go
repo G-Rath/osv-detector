@@ -4,6 +4,7 @@ import (
 	"cmp"
 	"context"
 	"fmt"
+	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -40,8 +41,14 @@ func extractWithExtractor(ctx context.Context, localPath string, info fs.FileInf
 		return nil, err
 	}
 
+	file, err := os.Open(absPath)
+	if err != nil {
+		return nil, fmt.Errorf("%w", err)
+	}
+	defer file.Close()
+
 	rootDir := getRootDir(absPath)
-	si, err := createScanInput(absPath, rootDir, info)
+	si, err := createScanInput(file, absPath, rootDir, info)
 	if err != nil {
 		return nil, err
 	}
@@ -69,14 +76,9 @@ func extractWithExtractor(ctx context.Context, localPath string, info fs.FileInf
 	return invsCompact, nil
 }
 
-func createScanInput(path string, root string, fileInfo fs.FileInfo) (*filesystem.ScanInput, error) {
-	reader, err := os.Open(path)
-	if err != nil {
-		return nil, fmt.Errorf("%w", err)
-	}
-
+func createScanInput(reader io.Reader, path string, root string, fileInfo fs.FileInfo) (*filesystem.ScanInput, error) {
 	// Rel will strip root from the input path.
-	path, err = filepath.Rel(root, path)
+	path, err := filepath.Rel(root, path)
 	if err != nil {
 		return nil, fmt.Errorf("%w", err)
 	}
