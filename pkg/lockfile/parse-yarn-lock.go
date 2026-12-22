@@ -7,5 +7,5 @@ import (
 const YarnEcosystem = NpmEcosystem
 
 func ParseYarnLock(pathToLockfile string) ([]PackageDetails, error) {
-	return extract(pathToLockfile, yarnlock.New(), YarnEcosystem)
+	return extract(pathToLockfile, yarnlock.New, YarnEcosystem)
 }

@@ -7,5 +7,5 @@ import (
 const CargoEcosystem Ecosystem = "crates.io"
 
 func ParseCargoLock(pathToLockfile string) ([]PackageDetails, error) {
-	return extract(pathToLockfile, cargolock.New(), CargoEcosystem)
+	return extract(pathToLockfile, cargolock.New, CargoEcosystem)
 }

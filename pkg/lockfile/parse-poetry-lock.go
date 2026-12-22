@@ -7,5 +7,5 @@ import (
 const PoetryEcosystem = PipEcosystem
 
 func ParsePoetryLock(pathToLockfile string) ([]PackageDetails, error) {
-	return extract(pathToLockfile, poetrylock.New(), PoetryEcosystem)
+	return extract(pathToLockfile, poetrylock.New, PoetryEcosystem)
 }

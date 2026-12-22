@@ -7,5 +7,5 @@ import (
 const PylockEcosystem = PipEcosystem
 
 func ParsePylock(pathToLockfile string) ([]PackageDetails, error) {
-	return extract(pathToLockfile, pylock.New(), PylockEcosystem)
+	return extract(pathToLockfile, pylock.New, PylockEcosystem)
 }

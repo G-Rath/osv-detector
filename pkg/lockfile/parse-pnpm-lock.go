@@ -7,5 +7,5 @@ import (
 const PnpmEcosystem = NpmEcosystem
 
 func ParsePnpmLock(pathToLockfile string) ([]PackageDetails, error) {
-	return extract(pathToLockfile, pnpmlock.New(), PnpmEcosystem)
+	return extract(pathToLockfile, pnpmlock.New, PnpmEcosystem)
 }

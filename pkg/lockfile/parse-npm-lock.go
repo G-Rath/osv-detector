@@ -28,5 +28,5 @@ func mergePkgDetailsMap(m1 map[string]PackageDetails, m2 map[string]PackageDetai
 }
 
 func ParseNpmLock(pathToLockfile string) ([]PackageDetails, error) {
-	return extract(pathToLockfile, packagelockjson.NewDefault(), NpmEcosystem)
+	return extract(pathToLockfile, packagelockjson.New, NpmEcosystem)
 }
