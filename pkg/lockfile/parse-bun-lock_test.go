@@ -83,10 +83,8 @@ func TestParseBunLock_OnePackageBadTuple(t *testing.T) {
 
 	packages, err := lockfile.ParseBunLock("testdata/bun/bad-tuple.json5")
 
-	if err != nil {
-		t.Errorf("Got unexpected error: %v", err)
-	}
-
+	expectErrContaining(t, err, "could not extract 'wrappy-bad1'")
+	expectErrContaining(t, err, "could not extract 'wrappy-bad2'")
 	expectPackages(t, packages, []lockfile.PackageDetails{
 		{
 			Name:      "wrappy",
