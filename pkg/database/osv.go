@@ -138,10 +138,7 @@ type Affects []AffectsRange
 // specified by the events of any "Ecosystem" or "Semver" type ranges
 func (a Affects) affectsVersion(pkg internal.PackageDetails) bool {
 	for _, r := range a {
-		if r.Type != TypeEcosystem && r.Type != TypeSemver {
-			return false
-		}
-		if r.containsVersion(pkg) {
+		if r.Type != TypeGit && r.containsVersion(pkg) {
 			return true
 		}
 	}
