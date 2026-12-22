@@ -70,8 +70,8 @@ func extractWithExtractor(ctx context.Context, localPath string, info fs.FileInf
 		invs.Packages[i].Plugins = append(invs.Packages[i].Plugins, ext.Name())
 
 		// Make Location relative to the scan root as we are performing local scanning
-		for i2 := range invs.Packages[i].Locations {
-			invs.Packages[i].Locations[i2] = filepath.Join(rootDir, invs.Packages[i].Locations[i2])
+		if path := invs.Packages[i].Location.PathOrEmpty(); path != "" {
+			invs.Packages[i].Location.Descriptor.File.Path = filepath.Join(rootDir, path)
 		}
 	}
 
@@ -120,8 +120,10 @@ func getRootDir(path string) string {
 // tests with cmp.Diff to disregard the order in which the Inventories
 // are reported.
 func inventorySort(a, b *extractor.Package) int {
-	aLoc := fmt.Sprintf("%v", a.Locations)
-	bLoc := fmt.Sprintf("%v", b.Locations)
+	// only compare paths, as including line numbers would stop
+	// duplicate packages within a lockfile from being compacted
+	aLoc := a.Location.PathOrEmpty()
+	bLoc := b.Location.PathOrEmpty()
 
 	var aExtr, bExtr string
 	var aPURL, bPURL string
