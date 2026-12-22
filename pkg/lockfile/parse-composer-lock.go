@@ -7,5 +7,5 @@ import (
 const ComposerEcosystem Ecosystem = "Packagist"
 
 func ParseComposerLock(pathToLockfile string) ([]PackageDetails, error) {
-	return extract(pathToLockfile, composerlock.New(), ComposerEcosystem)
+	return extract(pathToLockfile, composerlock.New, ComposerEcosystem)
 }

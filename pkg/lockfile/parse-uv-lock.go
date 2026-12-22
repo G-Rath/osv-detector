@@ -7,5 +7,5 @@ import (
 const UvEcosystem = PipEcosystem
 
 func ParseUvLock(pathToLockfile string) ([]PackageDetails, error) {
-	return extract(pathToLockfile, uvlock.New(), UvEcosystem)
+	return extract(pathToLockfile, uvlock.New, UvEcosystem)
 }

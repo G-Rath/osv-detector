@@ -12,19 +12,29 @@ import (
 	"slices"
 	"strings"
 
+	cpb "github.com/google/osv-scalibr/binary/proto/config_go_proto"
 	"github.com/google/osv-scalibr/converter"
 	"github.com/google/osv-scalibr/extractor"
 	"github.com/google/osv-scalibr/extractor/filesystem"
 	scalibrfs "github.com/google/osv-scalibr/fs"
 )
 
-func extract(localPath string, extractor filesystem.Extractor, ecosystem Ecosystem) ([]PackageDetails, error) {
+func extract(
+	localPath string,
+	newExtractor func(*cpb.PluginConfig) (filesystem.Extractor, error),
+	ecosystem Ecosystem,
+) ([]PackageDetails, error) {
+	ext, err := newExtractor(&cpb.PluginConfig{})
+	if err != nil {
+		return nil, fmt.Errorf("could not create extractor: %w", err)
+	}
+
 	info, err := os.Stat(localPath)
 	if err != nil {
 		return nil, fmt.Errorf("%w", err)
 	}
 
-	invs, err := extractWithExtractor(context.Background(), localPath, info, extractor)
+	invs, err := extractWithExtractor(context.Background(), localPath, info, ext)
 
 	// extractors can return valid packages alongside an error
 	return invToPackageDetails(invs, ecosystem), err

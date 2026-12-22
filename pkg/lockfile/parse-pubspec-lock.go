@@ -7,5 +7,5 @@ import (
 const PubEcosystem Ecosystem = "Pub"
 
 func ParsePubspecLock(pathToLockfile string) ([]PackageDetails, error) {
-	return extract(pathToLockfile, pubspec.New(), PubEcosystem)
+	return extract(pathToLockfile, pubspec.New, PubEcosystem)
 }

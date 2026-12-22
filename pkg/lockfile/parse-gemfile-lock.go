@@ -7,5 +7,5 @@ import (
 const BundlerEcosystem Ecosystem = "RubyGems"
 
 func ParseGemfileLock(pathToLockfile string) ([]PackageDetails, error) {
-	return extract(pathToLockfile, gemfilelock.New(), BundlerEcosystem)
+	return extract(pathToLockfile, gemfilelock.New, BundlerEcosystem)
 }

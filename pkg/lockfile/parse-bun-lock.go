@@ -7,5 +7,5 @@ import (
 const BunEcosystem = NpmEcosystem
 
 func ParseBunLock(pathToLockfile string) ([]PackageDetails, error) {
-	return extract(pathToLockfile, bunlock.New(), BunEcosystem)
+	return extract(pathToLockfile, bunlock.New, BunEcosystem)
 }
